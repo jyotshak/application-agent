@@ -1,0 +1,364 @@
+/*
+ * One stylesheet, no UI framework — the same minimal-dependency line the backend holds
+ * (`node:sqlite` over better-sqlite3, Hono over Express) and the retired Expo client held
+ * before it. This UI is lists, tables and forms; a component library would be more code
+ * than the app.
+ *
+ * Dark, unconditionally — no `prefers-color-scheme` branch at all. This is one person's own
+ * local install, not a page served to visitors whose OS theme deserves deference; the first
+ * cut of this respected a `prefers-color-scheme: light` override and that was the bug — it
+ * meant "dark, unless your OS says otherwise," and the user's OS says otherwise, so the ask
+ * ("dark, not white") wasn't actually met. There is now exactly one set of values.
+ */
+
+:root {
+  --bg: #16161a;
+  --panel: #1d1d22;
+  --border: #2e2e35;
+  --border-strong: #43434c;
+  --text: #e8e8e6;
+  --text-dim: #a3a2a0;
+  --text-faint: #6f6e6c;
+  --accent: #7fc0a0;
+  --accent-bg: #1c2a24;
+  --danger: #e08b80;
+  --danger-bg: #2c1e1c;
+  --warn: #d8ac5c;
+  --warn-bg: #2a2318;
+
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
+  font: 15px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.35rem;
+}
+h2 {
+  font-size: 1.1rem;
+}
+h3 {
+  font-size: 0.95rem;
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--accent-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* ---- Layout ---- */
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 1rem;
+  flex-wrap: wrap;
+}
+
+.topbar .wordmark {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.topbar .whoami {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-family: var(--mono);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.tabs button {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  white-space: nowrap;
+  margin-bottom: -1px;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 550;
+}
+
+.tabs .count {
+  display: inline-block;
+  margin-left: 0.4rem;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---- Surfaces ---- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.faint {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+/* ---- Controls ---- */
+
+button.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.85rem;
+}
+
+button.btn:hover:not(:disabled) {
+  border-color: var(--text-faint);
+}
+
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  /* --accent is a light green; dark text reads on it, not white. */
+  color: #11201a;
+  font-weight: 550;
+}
+
+button.btn.danger {
+  color: var(--danger);
+  border-color: var(--border-strong);
+}
+
+button.btn.quiet {
+  border-color: transparent;
+  color: var(--text-dim);
+  padding-inline: 0.5rem;
+}
+
+button.btn.quiet:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input[type='text'],
+input[type='password'],
+input[type='search'],
+textarea,
+select {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5rem;
+  line-height: 1.5;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Choice buttons for an intake step that carries a fixed option list. */
+button.chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.9rem;
+}
+
+button.chip:hover:not(:disabled) {
+  border-color: var(--text-faint);
+}
+
+button.chip.on {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 550;
+}
+
+button.chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 2.5rem 1.5rem;
+  cursor: pointer;
+}
+
+.dropzone:hover,
+.dropzone.dragging {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* ---- Messages ---- */
+
+.notice {
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.88rem;
+  border: 1px solid;
+}
+
+.notice.error {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.notice.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.notice.info {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.empty {
+  color: var(--text-faint);
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+/* Wide content must scroll in its own container, never the page body. */
+.scroll-x {
+  overflow-x: auto;
+}

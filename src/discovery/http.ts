@@ -1,0 +1,92 @@
+/**
+ * Polite HTTP for public ATS APIs: identifies itself, times out, retries transient
+ * failures with backoff, and honours `Retry-After`.
+ *
+ * These are free public endpoints run by companies that owe us nothing. Being a good
+ * citizen here is what keeps the discovery layer viable — do not remove the delay or
+ * the User-Agent.
+ */
+
+export const USER_AGENT =
+  'application-agent/0.1 (job discovery; +https://github.com/jyotshak/application-agent)';
+
+export interface GetJsonOptions {
+  timeoutMs?: number;
+  maxRetries?: number;
+  /** Retries only. The first attempt is immediate. */
+  baseDelayMs?: number;
+}
+
+export class HttpError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly url: string,
+  ) {
+    super(message);
+    this.name = 'HttpError';
+  }
+}
+
+const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * GET a URL and parse JSON.
+ *
+ * Throws `HttpError` for non-2xx responses that are not worth retrying (e.g. 404 for
+ * an unknown company slug) and after retries are exhausted for those that are.
+ */
+export async function getJson<T>(url: string, options: GetJsonOptions = {}): Promise<T> {
+  const { timeoutMs = 15_000, maxRetries = 3, baseDelayMs = 500 } = options;
+
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (attempt > 0) {
+      // Exponential backoff with jitter, so parallel workers don't retry in lockstep.
+      const delay = baseDelayMs * 2 ** (attempt - 1) * (0.5 + Math.random());
+      await sleep(delay);
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+        signal: controller.signal,
+        redirect: 'follow',
+      });
+
+      if (!response.ok) {
+        const error = new HttpError(`GET ${url} -> ${response.status}`, response.status, url);
+        if (!RETRYABLE_STATUS.has(response.status) || attempt === maxRetries) throw error;
+
+        // Prefer the server's own guidance when it gives us one.
+        const retryAfter = Number(response.headers.get('retry-after'));
+        if (Number.isFinite(retryAfter) && retryAfter > 0) {
+          await sleep(Math.min(retryAfter * 1000, 30_000));
+        }
+        lastError = error;
+        continue;
+      }
+
+      return (await response.json()) as T;
+    } catch (error) {
+      // A non-retryable HttpError from above must propagate, not be swallowed as transient.
+      if (error instanceof HttpError && !RETRYABLE_STATUS.has(error.status)) throw error;
+      lastError = error;
+      if (attempt === maxRetries) break;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`GET ${url} failed: ${String(lastError)}`);
+}

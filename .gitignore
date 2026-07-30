@@ -1,0 +1,44 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Google Cloud Console's OAuth client download — GMAIL_CLIENT_ID/SECRET already live in
+# .env; this file (its raw form) was found tracked in an earlier commit during the
+# pre-publish audit (2026-07-30) and must never be again.
+client_secret*.json
+
+# Everything under data/ is either PII (resumes, profiles, answer banks), a run
+# artifact (receipts hold submitted field values, screenshots), or a regenerable
+# corpus (jobs-*.json is ~21MB from `npm run probe:greenhouse`). Nothing here is
+# committed; keep the directory itself so scripts can write into it.
+data/*
+!data/.gitkeep
+
+# personal_data/ is the real thing: the actual resume and the SQLite profile/answer-bank
+# store for whoever runs this. Blanket-ignored for the same reason data/ is — never rely
+# on file-extension rules alone to keep PII out of a commit.
+personal_data/*
+!personal_data/.gitkeep
+
+*.pdf
+*.docx
+
+# The retired Expo client (MVP.md §9.1) — renamed rather than deleted so it's still
+# recoverable locally, but kept out of version control: 345MB including its own
+# node_modules, and none of it is needed going forward.
+mobile.retired*/
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

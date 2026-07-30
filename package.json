@@ -1,0 +1,37 @@
+{
+  "name": "application-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Server-side job application agent. Discovers postings from ATS APIs, scores relevance, and submits applications.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "probe:greenhouse": "tsx src/scripts/probe-greenhouse.ts",
+    "probe:ashby": "tsx src/scripts/probe-ashby.ts",
+    "probe:submit": "tsx src/scripts/probe-submit.ts",
+    "intake": "tsx src/scripts/intake.ts",
+    "apply:once": "tsx src/scripts/apply-once.ts",
+    "score": "tsx src/scripts/score-candidates.ts",
+    "server": "tsx src/scripts/server.ts",
+    "create-user": "tsx src/scripts/create-user.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "gmail-auth": "tsx src/scripts/gmail-auth.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.72.0",
+    "@hono/node-server": "^2.0.12",
+    "@huggingface/transformers": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "hono": "^4.12.32",
+    "playwright": "^1.56.1",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
