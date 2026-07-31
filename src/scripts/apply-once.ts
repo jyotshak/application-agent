@@ -83,15 +83,6 @@ import { defaultStore, type ProfileStore } from '../profile/store.ts';
 import { applyOutputDir } from '../profile/paths.ts';
 import type { AnswerBankEntry, Profile, ReceiptField } from '../profile/schema.ts';
 
-/**
- * Not persisted to `profile.currentLocation` — inferred this run only, from the phone
- * number's +1/201 area code (New Jersey) and current enrollment at Stevens Institute of
- * Technology (Hoboken, NJ). Good enough for a "Location (City)" text field; not asserted
- * as a confirmed fact in the durable profile, which stays `null` until the user actually
- * says where they live.
- */
-const INFERRED_CURRENT_LOCATION = 'Hoboken, NJ';
-
 interface FieldOutcome {
   label: string;
   /** Used only to disambiguate an escalation when `label` is empty — see below. */
@@ -353,12 +344,6 @@ export async function prepareOneJob(
     // downstream step (text/choice/resume/free-text) only ever sees real fields.
     snapshot.fields = snapshot.fields.filter((f) => f.visible);
 
-    // INFERRED_CURRENT_LOCATION is a test-script convenience only — it is deliberately
-    // never written back to the real profile (see its own comment). Applying it to a
-    // local copy, not `profile` itself, keeps that guarantee: `src/apply/choice.ts` only
-    // ever sees a real, explicitly-known `currentLocation`.
-    const effectiveProfile: Profile = { ...profile, currentLocation: profile.currentLocation ?? INFERRED_CURRENT_LOCATION };
-
     const textValues: Partial<Record<FieldKind, string>> = {};
     if (profile.firstName) textValues.first_name = profile.firstName;
     if (profile.lastName) textValues.last_name = profile.lastName;
@@ -370,7 +355,7 @@ export async function prepareOneJob(
     }
     if (profile.email) textValues.email = profile.email;
     if (profile.phone) textValues.phone = profile.phone;
-    if (effectiveProfile.currentLocation) textValues.location = effectiveProfile.currentLocation;
+    if (profile.currentLocation) textValues.location = profile.currentLocation;
     if (profile.links.linkedin) textValues.linkedin = profile.links.linkedin;
     if (profile.links.website) textValues.website = profile.links.website;
 
@@ -410,13 +395,13 @@ export async function prepareOneJob(
     const client = new Anthropic();
     const choiceFields = snapshot.fields.filter((f) => classifyField(f) === 'choice');
     const storedAnswers = store.listAnswers(profile.userId);
-    const choiceOutcomes = await attemptChoiceFields(page, root, choiceFields, effectiveProfile, client, emit, storedAnswers);
+    const choiceOutcomes = await attemptChoiceFields(page, root, choiceFields, profile, client, emit, storedAnswers);
 
     const yesNoCheckboxFields = snapshot.fields.filter((f) => classifyField(f) === 'yes_no_checkbox');
-    const yesNoOutcomes = await attemptYesNoCheckboxFields(root, yesNoCheckboxFields, effectiveProfile, emit, storedAnswers, job.companyName);
+    const yesNoOutcomes = await attemptYesNoCheckboxFields(root, yesNoCheckboxFields, profile, emit, storedAnswers, job.companyName);
 
     const consentFields = snapshot.fields.filter((f) => classifyField(f) === 'consent');
-    const consentOutcomes = await attemptConsentFields(root, consentFields, storedAnswers, job.companyName, effectiveProfile, emit);
+    const consentOutcomes = await attemptConsentFields(root, consentFields, storedAnswers, job.companyName, profile, emit);
 
     const isBigCompany = ALL_REGISTRY.some((e) => e.slug === job.companySlug && e.bigCo);
     const freeTextFields = snapshot.fields.filter((f) => classifyField(f) === 'free_text');

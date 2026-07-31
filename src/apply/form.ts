@@ -475,7 +475,7 @@ export async function fillTextFields(
  * isn't happening.
  *
  * Deliberately only re-fills fields that are **empty**. A form that reformats what it was
- * given (a phone input rewriting `+1 (201) 951-6630`) still holds the user's value, and
+ * given (a phone input rewriting `+1 (555) 123-4567`) still holds the user's value, and
  * re-typing over it would be churn at best and a fight with the widget at worst.
  *
  * Returns corrected attempts: anything that cannot be made to hold its value is downgraded
@@ -595,8 +595,8 @@ export async function readComboboxOptions(
     .catch(() => undefined);
   // `innerText`, not `textContent`: Ashby renders a rich option (school name, country,
   // domain) as sibling block elements with no space between them in the raw DOM text —
-  // `allTextContents()` reads that as one smashed-together string ("Stevens Institute of
-  // TechnologyUnited Statesstevens.edu"), which then fails `pickBestOption`'s exact match
+  // `allTextContents()` reads that as one smashed-together string ("State University
+  // United Statesstateuniversity.edu"), which then fails `pickBestOption`'s exact match
   // (extra trailing text) *and* its `\b`-bounded regex (letters run straight into the next
   // segment with no boundary between them) even though the wanted option is right there
   // and literally the first one in the list. `innerText` respects rendered layout —
@@ -605,7 +605,7 @@ export async function readComboboxOptions(
   // is what a `\b` needs. Found live (2026-07-30) against a real Plaid posting's school
   // field: reported "no confident match" against 10 options that visibly included an exact
   // match, then pressed Escape on the way out — which is also why the field looked like it
-  // "selected Stevens Institute, then reverted to empty": nothing was ever clicked.
+  // "selected the school, then reverted to empty": nothing was ever clicked.
   const optionSelector = await resolveOptionSelector(root, field);
   const initial = await root.locator(optionSelector).allInnerTexts();
 

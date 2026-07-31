@@ -63,8 +63,8 @@ export function resolveWildcardCountries(locations: string[]): CountryProfile[] 
 }
 
 /**
- * Country name for a phone number, by its leading calling code — e.g. `+1 (201)
- * 951-6630` -> "United States", `+91 98765 43210` -> "India". Returns null for a number
+ * Country name for a phone number, by its leading calling code — e.g. `+1 (555)
+ * 123-4567` -> "United States", `+91 98765 43210` -> "India". Returns null for a number
  * that doesn't start with a known code, rather than guessing; the caller (choice.ts)
  * already treats null as "don't answer" for the same reason.
  */

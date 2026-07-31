@@ -42,7 +42,7 @@ export interface ChoicePlan {
   /**
    * What gets typed into the search box, if different from `desired`. Needed for
    * geocode-backed fields whose lookup can choke on punctuation a person would
-   * naturally type ("Hoboken, NJ" returns nothing; "Hoboken" alone works).
+   * naturally type ("Springfield, IL" returns nothing; "Springfield" alone works).
    */
   queryHint?: string;
   /**
@@ -61,7 +61,7 @@ export interface ChoicePlan {
 }
 
 /**
- * Geocode-backed location fields return full state names ("Hoboken, New Jersey, United
+ * Geocode-backed location fields return full state names ("Springfield, Illinois, United
  * States"), not the two-letter abbreviation a person would naturally type. Only the
  * states actually reachable from this project's current registry are needed; add more
  * if a future posting's location comes from elsewhere.
@@ -78,7 +78,7 @@ const US_STATE_ABBREVIATIONS: Record<string, string> = {
   co: 'colorado',
 };
 
-/** Expands a trailing state abbreviation ("Hoboken, NJ" -> "Hoboken, New Jersey"), or null if there isn't one. */
+/** Expands a trailing state abbreviation ("Springfield, IL" -> "Springfield, Illinois"), or null if there isn't one. */
 export function expandStateAbbreviation(location: string): string | null {
   const match = location.match(/^(.*),\s*([a-z]{2})$/i);
   if (!match) return null;

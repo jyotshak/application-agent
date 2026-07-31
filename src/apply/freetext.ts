@@ -213,7 +213,7 @@ function shouldHoldFreeText(tier: Profile['freeTextTier'], isBigCompany: boolean
  *
  * Found live (2026-07-30): "Degree" and "Field of Study" on a real Plaid posting were
  * filled with run-on sentences describing *both* degrees ("M.S. in Computer Science from
- * Stevens Institute of Technology, and B.Tech in Chemical Engineering from IIT Kanpur.").
+ * State University, and B.Tech in Mechanical Engineering from another school.").
  * That answer had been composed once for some earlier posting's genuinely open-ended
  * education question, saved as `generic_reusable`, and then reused verbatim here — the
  * composition path has no way to know a field wants one line, not a paragraph. The fix
@@ -226,7 +226,7 @@ function structuredFreeTextFact(label: string, profile: Profile): string | null 
   if (/degree/.test(l)) return edu?.degree ?? null;
   if (/discipline|field of study/.test(l)) {
     // Strips a trailing GPA annotation the profile itself keeps ("Computer Science
-    // (4.0/4.0)") — real for the profile's own record, not what this field is asking.
+    // (3.8/4.0)") — real for the profile's own record, not what this field is asking.
     return edu?.field ? edu.field.replace(/\s*\([^)]*\)\s*$/, '') : null;
   }
   if (/school|university|college/.test(l)) return edu?.school ?? null;
