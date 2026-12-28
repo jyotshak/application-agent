@@ -1,0 +1,173 @@
+# India-focused discovery pass (2026-12-28). Companies that actually hire engineers in
+# Bangalore / Hyderabad / Pune / NCR / Mumbai, either Indian-headquartered or with a
+# large India engineering centre. Same rule as the main list: this only produces
+# candidates, a live job count still decides what reaches the registry.
+
+# --- india, consumer
+Zomato
+Swiggy
+Zepto
+Blinkit
+Flipkart
+Myntra
+Nykaa
+Lenskart
+Urban Company
+Rapido
+Ola
+Olacabs
+BigBasket
+Delhivery
+Licious
+Purplle
+Dream11
+MPL
+Games24x7
+ShareChat
+Udaan
+Spinny
+Cars24
+CarDekho
+
+# --- india, fintech
+Razorpay
+Zerodha
+Groww
+Jupiter
+Navi Technologies
+slice
+KreditBee
+MoneyView
+Khatabook
+Policybazaar
+PolicyBazaar
+Pine Labs
+Juspay
+Cashfree
+Setu
+Perfios
+M2P Fintech
+Zeta
+Open Financial Technologies
+
+# --- india, saas and dev tools
+Zoho
+Chargebee
+Postman
+Hasura
+Atlan
+Whatfix
+LeadSquared
+MoEngage
+CleverTap
+Netcore Cloud
+Exotel
+Darwinbox
+Keka
+HackerRank
+HackerEarth
+Icertis
+Innovaccer
+Capillary Technologies
+Locus
+Zenoti
+Kissflow
+Rocketlane
+Nutanix
+Druva
+Clevertap
+
+# --- india, edtech
+Scaler
+upGrad
+Vedantu
+Physics Wallah
+Unacademy
+Emeritus
+Simplilearn
+Great Learning
+
+# --- india, ai and data
+Sarvam AI
+Krutrim
+Fractal Analytics
+Fractal
+Mu Sigma
+Tiger Analytics
+LatentView Analytics
+Quantiphi
+Observe.AI
+Uniphore
+Yellow.ai
+Haptik
+Qure.ai
+Gupshup
+Rephrase.ai
+Mad Street Den
+
+# --- india, global engineering centres
+Walmart Global Tech
+Target
+Lowes
+Tesco
+Wayfair
+Expedia
+Booking.com
+Agoda
+Grab
+Gojek
+Rakuten
+Shopify
+Twilio
+Atlassian
+Zendesk
+HubSpot
+ServiceNow
+Intuit
+Autodesk
+Cadence Design Systems
+Synopsys
+Qualcomm
+Micron Technology
+Texas Instruments
+Analog Devices
+Western Digital
+Juniper Networks
+Arista Networks
+Palo Alto Networks
+Fortinet
+Zscaler
+Okta
+Splunk
+Elastic
+Confluent
+Harness
+Postman Labs
+Thoughtworks
+Sprinklr
+Chargebee India
+Tekion
+Rubrik
+Cohesity
+Netskope
+Securonix
+Seclore
+
+# --- india, finance and trading
+Goldman Sachs
+Morgan Stanley
+Wells Fargo
+Deutsche Bank
+Barclays
+HSBC
+Standard Chartered
+UBS
+Nomura
+Millennium
+Optiver
+IMC Trading
+Da Vinci Derivatives
+Quadeye
+Graviton Research Capital
+Tower Research Capital
+AlphaGrep

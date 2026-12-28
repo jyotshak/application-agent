@@ -1,0 +1,244 @@
+# Companies to look for an ATS board for — input to `npm run find:ats`, NOT a registry.
+#
+# Nothing here is claimed to exist on any platform. The script guesses slugs, probes the
+# five public board APIs, and reports what actually answered with jobs; only those results
+# are eligible to be hand-copied into src/registry/companies.ts. See that file's header
+# for why the registry is curated rather than generated.
+#
+# Assembled 2026-07-31 for the "top 100 tech companies" request. Skewed deliberately wider
+# than a US list: the country filter is generic (MVP.md §9.10), so the registry has to be
+# too, or an India-based user gets a US-shaped corpus filtered down to nothing.
+#
+# Blank lines and `#` comments are ignored. Order doesn't matter.
+
+# --- hardware, semiconductors
+Apple
+Microsoft
+Google
+Amazon
+Meta
+Netflix
+Tesla
+Broadcom
+Oracle
+Intel
+AMD
+Qualcomm
+Cisco
+IBM
+Texas Instruments
+Micron Technology
+Applied Materials
+Lam Research
+KLA
+Analog Devices
+Arm
+Marvell
+Western Digital
+Seagate
+Dell Technologies
+Hewlett Packard Enterprise
+Lenovo
+Samsung
+Siemens
+SAP
+Ericsson
+Nokia
+Philips
+Schneider Electric
+Honeywell
+Panasonic
+
+# --- saas, infra
+ServiceNow
+Intuit
+Atlassian
+Splunk
+VMware
+Zoom
+DocuSign
+HubSpot
+Shopify
+GitLab
+HashiCorp
+Docker
+Red Hat
+Canonical
+Snyk
+JFrog
+Nutanix
+Pure Storage
+NetApp
+Akamai
+Fastly
+DigitalOcean
+Twilio
+Unity
+Informatica
+Teradata
+Cloudera
+Alteryx
+Dynatrace
+SolarWinds
+
+# --- security
+CrowdStrike
+Palo Alto Networks
+Fortinet
+Zscaler
+SailPoint
+Rapid7
+Tenable
+Sophos
+Trellix
+Proofpoint
+Qualys
+Netskope
+Arctic Wolf
+Abnormal Security
+Wiz
+
+# --- consumer, marketplace
+Uber
+Snap
+Etsy
+Wayfair
+Zillow
+Yelp
+Expedia
+TripAdvisor
+Booking Holdings
+Grubhub
+Match Group
+Bumble
+Strava
+Rakuten
+Grab
+Sea Group
+Mercado Libre
+Delivery Hero
+Zalando
+Deliveroo
+Trainline
+Skyscanner
+
+# --- fintech
+Visa
+Mastercard
+American Express
+Adyen
+Klarna
+Wise
+Revolut
+Nubank
+Fiserv
+FIS
+Global Payments
+Marqeta
+Checkout.com
+SoFi
+Betterment
+Wealthfront
+
+# --- gaming, consumer
+Electronic Arts
+Take-Two Interactive
+Riot Games
+Epic Games
+Zynga
+Rockstar Games
+Bungie
+Discord
+
+# --- ai
+Hugging Face
+Mistral AI
+Stability AI
+xAI
+Figure AI
+Waymo
+Cruise
+Nuro
+Zoox
+Aurora
+Luminar
+Applied Intuition
+Sierra AI
+Sakana AI
+Groq
+Cerebras
+SambaNova Systems
+Lightmatter
+
+# --- it-services
+Accenture
+Cognizant
+Capgemini
+EPAM Systems
+Thoughtworks
+Globant
+Nagarro
+DXC Technology
+Kyndryl
+Genpact
+
+# --- india
+Tata Consultancy Services
+Infosys
+Wipro
+HCLTech
+Tech Mahindra
+LTIMindtree
+Mphasis
+Persistent Systems
+Zoho
+Freshworks
+Zomato
+Swiggy
+Flipkart
+Paytm
+PhonePe
+Razorpay
+CRED
+Meesho
+Ola
+Nykaa
+Zerodha
+BrowserStack
+Chargebee
+Druva
+InMobi
+Dream11
+Groww
+Zepto
+Urban Company
+Sprinklr
+Innovaccer
+Hasura
+Icertis
+Darwinbox
+ShareChat
+Udaan
+Lenskart
+MakeMyTrip
+Delhivery
+Unacademy
+Practo
+PhysicsWallah
+Navi
+Slice
+Jupiter Money
+
+# --- quant, data
+Bloomberg
+Nasdaq
+S&P Global
+Two Sigma
+Jane Street
+Citadel
+Jump Trading
+Optiver
+IMC Trading
+DRW
+Hudson River Trading
+Squarepoint Capital
